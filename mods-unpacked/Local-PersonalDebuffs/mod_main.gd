@@ -15,11 +15,11 @@ extends Node
 #                       enemy health: enemies have normal health; that character deals correspondingly less
 #                       damage (+175% health -> 1/2.75 of the damage), so for them it is just as tough as before.
 #   PD_MODE_VANILLA   unchanged game behaviour
-#   PD_MODE_OFF       the debuff is ignored completely (also in solo)
+#   PD_MODE_OFF       the debuff is ignored completely
 # "+x% materials dropped" buffs stay shared like in vanilla, or can be made personal.
-# "-x% number of enemies" (Jack, Old) stays like in vanilla, or can be switched off (also in solo).
+# "-x% number of enemies" (Jack, Old) stays like in vanilla, or can be switched off.
 #
-# PERSONAL only changes something with 2+ players; in solo it behaves exactly like vanilla.
+# Everything only applies with 2+ players; solo always plays exactly like vanilla.
 # Enemy damage, number of enemies and every other effect stay untouched.
 
 const MOD_ID: = "Local-PersonalDebuffs"
@@ -66,6 +66,7 @@ func _init() -> void:
 	var extensions: = [
 		"singletons/run_data.gd",
 		"singletons/utils.gd",
+		"singletons/text.gd",
 		"main.gd",
 		"items/materials/gold.gd",
 		"entities/units/unit/unit.gd"
@@ -101,13 +102,17 @@ func _material_debuffs_personal() -> bool:
 	return material_debuffs == MODE_PERSONAL and is_coop()
 
 
+func _material_debuffs_off() -> bool:
+	return material_debuffs == MODE_OFF and is_coop()
+
+
 func _material_buffs_personal() -> bool:
 	return material_buffs == MODE_PERSONAL and is_coop()
 
 
 # Something differs from vanilla for the drop value.
 func materials_changed() -> bool:
-	return material_debuffs == MODE_OFF or _material_debuffs_personal() or _material_buffs_personal()
+	return _material_debuffs_off() or _material_debuffs_personal() or _material_buffs_personal()
 
 
 # Materials handed to a player can be worth more or less than for the others.
@@ -117,7 +122,7 @@ func materials_personal() -> bool:
 
 # The poacher zone debuff leaves the shared drop value.
 func poacher_debuff_changed() -> bool:
-	return material_debuffs == MODE_OFF or _material_debuffs_personal()
+	return _material_debuffs_off() or _material_debuffs_personal()
 
 
 func is_material_key(key: int) -> bool:
@@ -136,7 +141,7 @@ func _material_keys_for(entity_type: int) -> Array:
 # Splits one player's effect value into [shared part, personal part]. A negative net value is the debuff.
 func _split_material(value: int) -> Array:
 	if value < 0:
-		if material_debuffs == MODE_OFF:
+		if _material_debuffs_off():
 			return [0, 0]
 		if _material_debuffs_personal():
 			return [0, value]
@@ -258,7 +263,7 @@ func _health_debuffs_personal() -> bool:
 
 
 func health_changed() -> bool:
-	return enemy_health_debuffs == MODE_OFF or _health_debuffs_personal()
+	return (enemy_health_debuffs == MODE_OFF and is_coop()) or _health_debuffs_personal()
 
 
 # Replaces Utils.sum_all_player_stats(enemy_health) for the enemy health factor: positive values (the debuff)
@@ -307,7 +312,7 @@ static func scale_damage(value: int, factor: float) -> int:
 # ---------------------------------------------------------------------------------------------------------
 
 func enemy_count_changed() -> bool:
-	return enemy_count_debuffs == MODE_OFF
+	return enemy_count_debuffs == MODE_OFF and is_coop()
 
 
 # Replaces RunData.sum_all_player_effects(number_of_enemies): a player's negative net value (the debuff) is left
@@ -319,6 +324,72 @@ func shared_enemy_count_sum() -> int:
 		if value > 0:
 			sum += value
 	return sum
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Effect descriptions
+# ---------------------------------------------------------------------------------------------------------
+
+const DISPLAY_NORMAL: = 0
+const DISPLAY_PERSONAL: = 1
+const DISPLAY_STRUCK: = 2
+
+# Text keys (Effect.get_text: text_key, or the effect key when it has none) of the handled effects.
+const TEXT_KEY_MATERIALS: = 0
+const TEXT_KEY_POACHER: = 1
+const TEXT_KEY_ENEMY_HEALTH: = 2
+const TEXT_KEY_ENEMY_COUNT: = 3
+const HANDLED_TEXT_KEYS: = {
+	"EFFECT_GOLD_DROPS": TEXT_KEY_MATERIALS,
+	"EFFECT_ENEMY_GOLD_DROPS": TEXT_KEY_MATERIALS,
+	"EFFECT_NEUTRAL_GOLD_DROPS": TEXT_KEY_MATERIALS,
+	"GOLD_DROPS": TEXT_KEY_MATERIALS,
+	"ENEMY_GOLD_DROPS": TEXT_KEY_MATERIALS,
+	"NEUTRAL_GOLD_DROPS": TEXT_KEY_MATERIALS,
+	"EFFECT_POACHER_ZONE_MATERIALS": TEXT_KEY_POACHER,
+	"POACHER_ZONE_MATERIALS": TEXT_KEY_POACHER,
+	"ENEMY_HEALTH": TEXT_KEY_ENEMY_HEALTH,
+	"EFFECT_ENEMY_HEALTH": TEXT_KEY_ENEMY_HEALTH,
+	"NUMBER_OF_ENEMIES": TEXT_KEY_ENEMY_COUNT,
+	"EFFECT_NUMBER_OF_ENEMIES": TEXT_KEY_ENEMY_COUNT,
+}
+
+
+# How Text.text() shows an effect line, judged by the sign of the effect's own value. "Disabled" is shown
+# like the settings themselves only in co-op; solo plays vanilla and shows the vanilla text.
+func get_effect_display(text_key: String, value_text: String) -> int:
+	var category = HANDLED_TEXT_KEYS.get(text_key)
+	if category == null:
+		category = HANDLED_TEXT_KEYS.get(text_key.to_upper())
+		if category == null:
+			return DISPLAY_NORMAL
+
+	var value: = float(value_text)
+	if category == TEXT_KEY_MATERIALS and value != 0.0:
+		return _display_for_mode(material_debuffs if value < 0.0 else material_buffs)
+	if category == TEXT_KEY_POACHER and value < 0.0:
+		return _display_for_mode(material_debuffs)
+	if category == TEXT_KEY_ENEMY_HEALTH and value > 0.0:
+		return _display_for_mode(enemy_health_debuffs)
+	if category == TEXT_KEY_ENEMY_COUNT and value < 0.0:
+		return _display_for_mode(enemy_count_debuffs)
+	return DISPLAY_NORMAL
+
+
+func _display_for_mode(mode: String) -> int:
+	if not is_coop_display():
+		return DISPLAY_NORMAL
+	if mode == MODE_OFF:
+		return DISPLAY_STRUCK
+	if mode == MODE_PERSONAL:
+		return DISPLAY_PERSONAL
+	return DISPLAY_NORMAL
+
+
+# Co-op for the descriptions: the co-op switch of the character selection (RunData.is_coop_run, also set during
+# a co-op run), or more than one player.
+func is_coop_display() -> bool:
+	return bool(RunData.get("is_coop_run")) or is_coop()
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -407,6 +478,7 @@ func _check_extensions() -> void:
 	var checks: = {
 		"RunData": RunData.has_method("_pd_core"),
 		"Utils": Utils.has_method("_pd_core"),
+		"Text": Text.has_method("_pd_core"),
 		"Main": _script_has_method("res://main.gd", "_pd_core"),
 		"Gold": _script_has_method("res://items/materials/gold.gd", "_pd_core"),
 		"Unit": _script_has_method("res://entities/units/unit/unit.gd", "_pd_core")

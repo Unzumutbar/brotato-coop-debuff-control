@@ -17,7 +17,7 @@ This mod lets you choose, per debuff, who pays for it:
 | +x% materials dropped (buffs) | Whole team (vanilla) / Only that character | Whole team |
 | -x% number of enemies (Jack, Old) | Whole team (vanilla) / Disabled | Whole team |
 
-Languages: English, Deutsch.
+Languages: English, Deutsch, 简体中文, 繁體中文, 日本語.
 
 ## What it changes
 
@@ -28,13 +28,17 @@ Languages: English, Deutsch.
 - **Enemy health, "Only that character":** enemies have normal health; that character deals correspondingly
   less damage (+175% health means 1 / 2.75 of the damage), so for them enemies are exactly as tough as before.
   Small hits are rounded randomly so they keep their average damage.
-- **Disabled:** the debuff is ignored, also in solo.
+- **Disabled:** the debuff is ignored.
 - **Material buffs** stay shared like in vanilla, or can be made personal the same way as the debuffs.
 - **Number of enemies, "Disabled":** a player's negative net value is ignored (Jack and Old get the normal
   number of enemies). More enemies (Loud, Explorer, Black Flag) still count.
+- **Descriptions:** in the character selection (and anywhere else effects are listed, e.g. items) a disabled
+  effect is greyed out, ~~struck through~~ and marked *(disabled)*, a personal one gets the note
+  *(co-op: only this character)*. Only shown in co-op (co-op switch on in the character selection, or 2+
+  players); solo shows the vanilla text. Each line is judged by the sign of its own value.
 
-Effects are judged by each player's net value, so this also covers items with the same effects. "Only that
-character" only changes something with 2+ players; in solo the game behaves exactly like vanilla. Enemy
+Everything only applies with 2+ players: solo always plays exactly like vanilla, whatever the settings.
+Effects are judged by each player's net value, so this also covers items with the same effects. Enemy
 damage and every other effect stay untouched.
 
 ## Settings
@@ -61,6 +65,7 @@ is hooked in.
 | `singletons/run_data.gd` | `sum_all_player_effects` returns the shared material / enemy count values; `add_gold` applies each player's personal factor during the hand-out |
 | `singletons/utils.gd` | `sum_all_player_stats(enemy_health)` leaves out the debuff for the enemy health factor |
 | `entities/units/unit/unit.gd` | `get_damage_value` scales hits from a character with a personal enemy health debuff |
+| `singletons/text.gd` | `text` strikes through or annotates the description lines of the handled effects |
 
 Every hook calls the original, so it works next to other mods that extend the same scripts.
 

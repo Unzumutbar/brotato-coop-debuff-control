@@ -1,10 +1,12 @@
-key,en,de
-PD_TAB,Personal Debuffs,Persönliche Debuffs
-PD_MATERIAL_DEBUFFS,-x% materials dropped,-x % Materialien
-PD_ENEMY_HEALTH_DEBUFFS,+x% enemy health,+x % Gegner-HP
-PD_MATERIAL_BUFFS,+x% materials dropped,+x % Materialien
-PD_ENEMY_COUNT_DEBUFFS,-x% number of enemies,-x % Gegneranzahl
-PD_MODE_PERSONAL,Only that character,Nur dieser Charakter
-PD_MODE_VANILLA,Whole team (vanilla),Ganzes Team (Vanilla)
-PD_MODE_OFF,Disabled,Deaktiviert
-PD_INFO,"Co-op: 'Only that character' means only the character with the effect is affected. Materials: drops are made without the debuff, materials handed to that character count with it (harvesting is not affected). Enemy health: enemies have normal health, that character deals correspondingly less damage. 'Disabled' ignores the debuff, also in solo (for the number of enemies: Jack and Old get the normal number of enemies). Enemy damage stays unchanged.","Koop: 'Nur dieser Charakter' heißt, nur der Charakter mit dem Effekt ist betroffen. Materialien: Drops entstehen ohne den Debuff, Materialien, die an diesen Charakter gehen, zählen mit ihm (Ernte bleibt unberührt). Gegner-HP: Gegner haben normale HP, dieser Charakter macht entsprechend weniger Schaden. 'Deaktiviert' ignoriert den Debuff, auch solo (bei der Gegneranzahl: Jack und Old bekommen die normale Gegneranzahl). Gegnerschaden bleibt unverändert."
+key,en,de,zh,zh_TW,ja
+PD_TAB,Personal Debuffs,Persönliche Debuffs,个人减益,個人減益,個人デバフ
+PD_MATERIAL_DEBUFFS,-x% materials dropped,-x % Materialien,-x% 材料掉落,-x% 材料掉落,素材ドロップ -x%
+PD_ENEMY_HEALTH_DEBUFFS,+x% enemy health,+x % Gegner-HP,+x% 敌人生命值,+x% 敵人生命值,敵の体力 +x%
+PD_MATERIAL_BUFFS,+x% materials dropped,+x % Materialien,+x% 材料掉落,+x% 材料掉落,素材ドロップ +x%
+PD_ENEMY_COUNT_DEBUFFS,-x% number of enemies,-x % Gegneranzahl,-x% 敌人数量,-x% 敵人數量,敵の数 -x%
+PD_MODE_PERSONAL,Only that character,Nur dieser Charakter,仅该角色,僅該角色,そのキャラクターのみ
+PD_MODE_VANILLA,Whole team (vanilla),Ganzes Team (Vanilla),全队（原版）,全隊（原版）,チーム全体（バニラ）
+PD_MODE_OFF,Disabled,Deaktiviert,禁用,停用,無効
+PD_HINT_PERSONAL,(co-op: only this character),(Koop: nur dieser Charakter),（合作：仅该角色）,（合作：僅該角色）,（協力：このキャラクターのみ）
+PD_HINT_OFF,(disabled),(deaktiviert),（已禁用）,（已停用）,（無効）
+PD_INFO,"Co-op only, solo plays vanilla. 'Only that character' means only the character with the effect is affected. Materials: drops are made without the debuff, materials handed to that character count with it (harvesting is not affected). Enemy health: enemies have normal health, that character deals correspondingly less damage. 'Disabled' ignores the debuff (for the number of enemies: Jack and Old get the normal number of enemies). Enemy damage stays unchanged. Character and item descriptions show disabled effects greyed out and struck through, personal ones with a note.","Nur im Koop, solo bleibt Vanilla. 'Nur dieser Charakter' heißt, nur der Charakter mit dem Effekt ist betroffen. Materialien: Drops entstehen ohne den Debuff, Materialien, die an diesen Charakter gehen, zählen mit ihm (Ernte bleibt unberührt). Gegner-HP: Gegner haben normale HP, dieser Charakter macht entsprechend weniger Schaden. 'Deaktiviert' ignoriert den Debuff (bei der Gegneranzahl: Jack und Old bekommen die normale Gegneranzahl). Gegnerschaden bleibt unverändert. Charakter- und Item-Beschreibungen zeigen deaktivierte Effekte ausgegraut und durchgestrichen, persönliche mit einem Hinweis.",仅在合作模式生效，单人模式保持原版。“仅该角色”表示只有拥有该效果的角色受影响。材料：掉落时不计算减益，分给该角色的材料才按减益计算（收获不受影响）。敌人生命值：敌人保持正常生命值，该角色造成的伤害相应降低。“禁用”会完全忽略该减益（敌人数量：Jack 和 Old 会面对正常数量的敌人）。敌人伤害不变。角色和道具描述中，禁用的效果显示为灰色并带删除线，仅对该角色生效的效果带有提示。,僅在合作模式生效，單人模式保持原版。「僅該角色」表示只有擁有該效果的角色受影響。材料：掉落時不計算減益，分給該角色的材料才按減益計算（收穫不受影響）。敵人生命值：敵人保持正常生命值，該角色造成的傷害相應降低。「停用」會完全忽略該減益（敵人數量：Jack 和 Old 會面對正常數量的敵人）。敵人傷害不變。角色和道具描述中，停用的效果顯示為灰色並帶刪除線，僅對該角色生效的效果帶有提示。,協力プレイのみ有効で、ソロはバニラのままです。「そのキャラクターのみ」では、効果を持つキャラクターだけが影響を受けます。素材：ドロップはデバフなしで発生し、そのキャラクターに分配される素材にだけデバフが適用されます（収穫には影響しません）。敵の体力：敵の体力は通常のままで、そのキャラクターの与えるダメージがその分だけ減ります。「無効」はデバフを完全に無視します（敵の数：Jack と Old も通常の数の敵と戦います）。敵のダメージは変わりません。キャラクターとアイテムの説明では、無効の効果はグレーの取り消し線付きで、そのキャラクターのみの効果に注記が表示されます。
