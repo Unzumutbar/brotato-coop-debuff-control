@@ -49,7 +49,7 @@ number of enemies apply to enemies spawned after the change.
 
 ## Install
 
-- **Steam:** subscribe on the Steam Workshop. The Steam mod loader only reads subscribed Workshop items and
+- **Steam:** subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854144723). The Steam mod loader only reads subscribed Workshop items and
   ignores the `mods` folder.
 - **GOG / Epic / non-Steam:** build `Local-CoopDebuffControl.zip` with `python build.py` and put it into the
   `mods` folder next to `Brotato.exe`.
