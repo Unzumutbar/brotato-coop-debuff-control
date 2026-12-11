@@ -1,8 +1,8 @@
 extends "res://singletons/run_data.gd"
 
-# Personal Debuffs: shared material effects for the drop value, personal value when materials are handed out.
+# Co-op Debuff Control: shared material effects for the drop value, personal value when materials are handed out.
 
-const PD_MOD_PATH: = "/root/ModLoader/Local-PersonalDebuffs"
+const PD_MOD_PATH: = "/root/ModLoader/Local-CoopDebuffControl"
 
 var _pd_core_node = null
 

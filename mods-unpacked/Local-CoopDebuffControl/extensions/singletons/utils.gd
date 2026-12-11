@@ -1,8 +1,8 @@
 extends "res://singletons/utils.gd"
 
-# Personal Debuffs: "+x% enemy health" leaves the enemy health factor (EntityService.get_final_enemy_health).
+# Co-op Debuff Control: "+x% enemy health" leaves the enemy health factor (EntityService.get_final_enemy_health).
 
-const PD_MOD_PATH: = "/root/ModLoader/Local-PersonalDebuffs"
+const PD_MOD_PATH: = "/root/ModLoader/Local-CoopDebuffControl"
 
 var _pd_core_node = null
 

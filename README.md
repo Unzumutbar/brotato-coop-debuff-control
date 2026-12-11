@@ -1,4 +1,4 @@
-# Personal Debuffs (Brotato mod)
+# Co-op Debuff Control (Brotato mod)
 
 In co-op, some character debuffs hit the whole team instead of the character that has them:
 
@@ -44,16 +44,16 @@ damage and every other effect stay untouched.
 ## Settings
 
 With [ModOptions](https://steamcommunity.com/sharedfiles/filedetails/?id=3598984651) installed:
-**Options → Mods → Personal Debuffs**. Without it, the defaults above apply. Changes to enemy health and
+**Options → Mods → Co-op Debuff Control**. Without it, the defaults above apply. Changes to enemy health and
 number of enemies apply to enemies spawned after the change.
 
 ## Install
 
 - **Steam:** the Steam mod loader only reads subscribed Workshop items and ignores the `mods` folder.
-- **GOG / Epic / non-Steam:** build `Local-PersonalDebuffs.zip` with `python build.py` and put it into the
+- **GOG / Epic / non-Steam:** build `Local-CoopDebuffControl.zip` with `python build.py` and put it into the
   `mods` folder next to `Brotato.exe`.
 
-`modloader.log` (in `%APPDATA%\Brotato\logs`) shows `Local-PersonalDebuffs: All hooks active` when everything
+`modloader.log` (in `%APPDATA%\Brotato\logs`) shows `Local-CoopDebuffControl: All hooks active` when everything
 is hooked in.
 
 ## How it works
@@ -71,7 +71,7 @@ Every hook calls the original, so it works next to other mods that extend the sa
 
 ## Translations
 
-`mods-unpacked/Local-PersonalDebuffs/translations/personal_debuffs.csv` is loaded at startup: first column is
+`mods-unpacked/Local-CoopDebuffControl/translations/coop_debuff_control.csv` is loaded at startup: first column is
 the key, the header row names the locales (Brotato uses `en`, `de`, `zh`, `zh_TW`, `ja`, `ko`, `fr`, `ru`,
 `pl`, `es`, `pt`, `tr`, `it`). Add a column to add a language.
 

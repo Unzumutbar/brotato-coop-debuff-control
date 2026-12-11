@@ -1,6 +1,6 @@
 extends Node
 
-# Personal Debuffs
+# Co-op Debuff Control
 #
 # In vanilla co-op two character debuffs hit the whole team:
 #   - "-x% materials dropped" (gold_drops, enemy_gold_drops, neutral_gold_drops, poacher zone): averaged over
@@ -22,8 +22,8 @@ extends Node
 # Everything only applies with 2+ players; solo always plays exactly like vanilla.
 # Enemy damage, number of enemies and every other effect stay untouched.
 
-const MOD_ID: = "Local-PersonalDebuffs"
-const MOD_DIR: = "res://mods-unpacked/Local-PersonalDebuffs/"
+const MOD_ID: = "Local-CoopDebuffControl"
+const MOD_DIR: = "res://mods-unpacked/Local-CoopDebuffControl/"
 const MOD_OPTIONS_PATH: = "/root/ModLoader/Oudstand-ModOptions/ModOptions"
 
 const MODE_PERSONAL: = "PD_MODE_PERSONAL"
@@ -509,11 +509,11 @@ static func _script_has_method(path: String, method: String) -> bool:
 # Translations
 # ---------------------------------------------------------------------------------------------------------
 
-# translations/personal_debuffs.csv: first column is the key, the header row names the locales.
+# translations/coop_debuff_control.csv: first column is the key, the header row names the locales.
 # The file is read in one go: looping on File.eof_reached() can hang when a read from the mod zip fails.
 func _load_translations() -> void:
 	var file: = File.new()
-	if file.open(MOD_DIR + "translations/personal_debuffs.csv", File.READ) != OK:
+	if file.open(MOD_DIR + "translations/coop_debuff_control.csv", File.READ) != OK:
 		ModLoaderLog.error("Translations not found", MOD_ID)
 		return
 	var text: = file.get_as_text()

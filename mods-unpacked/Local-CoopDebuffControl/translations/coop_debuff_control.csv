@@ -1,5 +1,5 @@
 key,en,de,zh,zh_TW,ja
-PD_TAB,Personal Debuffs,Persönliche Debuffs,个人减益,個人減益,個人デバフ
+PD_TAB,Co-op Debuff Control,Koop-Debuff-Steuerung,合作减益控制,合作減益控制,協力デバフ設定
 PD_MATERIAL_DEBUFFS,-x% materials dropped,-x % Materialien,-x% 材料掉落,-x% 材料掉落,素材ドロップ -x%
 PD_ENEMY_HEALTH_DEBUFFS,+x% enemy health,+x % Gegner-HP,+x% 敌人生命值,+x% 敵人生命值,敵の体力 +x%
 PD_MATERIAL_BUFFS,+x% materials dropped,+x % Materialien,+x% 材料掉落,+x% 材料掉落,素材ドロップ +x%

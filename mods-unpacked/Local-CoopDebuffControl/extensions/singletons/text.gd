@@ -1,11 +1,11 @@
 extends "res://singletons/text.gd"
 
-# Personal Debuffs: effect descriptions (character selection, items, ...) show the setting of each handled
+# Co-op Debuff Control: effect descriptions (character selection, items, ...) show the setting of each handled
 # effect: greyed out, struck through and marked "(disabled)" when it is switched off, with a note when only
 # that character pays for it. Godot's strikethrough line is only 1 px, so the grey colour and the note are
 # what makes a disabled line stand out.
 
-const PD_MOD_PATH: = "/root/ModLoader/Local-PersonalDebuffs"
+const PD_MOD_PATH: = "/root/ModLoader/Local-CoopDebuffControl"
 const PD_DISABLED_COLOR: = "7d7d7d"
 const PD_NOTE_COLOR: = "9a9a9a"
 

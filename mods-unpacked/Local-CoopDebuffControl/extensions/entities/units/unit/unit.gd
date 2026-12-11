@@ -1,9 +1,9 @@
 extends "res://entities/units/unit/unit.gd"
 
-# Personal Debuffs: instead of "+x% enemy health" for everyone, hits from that character deal 1 / (1 + x%).
+# Co-op Debuff Control: instead of "+x% enemy health" for everyone, hits from that character deal 1 / (1 + x%).
 # Players have their own get_damage_value() and are not affected.
 
-const PD_MOD_PATH: = "/root/ModLoader/Local-PersonalDebuffs"
+const PD_MOD_PATH: = "/root/ModLoader/Local-CoopDebuffControl"
 
 var _pd_core_node = null
 

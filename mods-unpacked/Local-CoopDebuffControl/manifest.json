@@ -1,9 +1,9 @@
 {
-	"name": "PersonalDebuffs",
+	"name": "CoopDebuffControl",
 	"namespace": "Local",
-	"version_number": "1.2.0",
+	"version_number": "1.3.0",
 	"description": "Co-op: the character debuffs '-x% materials dropped' and '+x% enemy health' only hit the character that has them (or can be switched off). Material buffs can optionally be made personal too, '-x% number of enemies' can be switched off.",
-	"website_url": "https://github.com/Unzumutbar/brotato-personal-debuffs",
+	"website_url": "https://github.com/Unzumutbar/brotato-coop-debuff-control",
 	"dependencies": [],
 	"extra": {
 		"godot": {

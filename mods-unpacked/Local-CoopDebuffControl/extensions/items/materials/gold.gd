@@ -1,8 +1,8 @@
 extends "res://items/materials/gold.gd"
 
-# Personal Debuffs: a material remembers what kind of drop it came from (enemy, tree, poacher zone).
+# Co-op Debuff Control: a material remembers what kind of drop it came from (enemy, tree, poacher zone).
 
-const PD_MOD_PATH: = "/root/ModLoader/Local-PersonalDebuffs"
+const PD_MOD_PATH: = "/root/ModLoader/Local-CoopDebuffControl"
 
 var pd_tag = null
 

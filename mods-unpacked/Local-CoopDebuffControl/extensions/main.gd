@@ -1,9 +1,9 @@
 extends "res://main.gd"
 
-# Personal Debuffs: drops are made without the personal debuffs, materials remember what dropped them, and the
+# Co-op Debuff Control: drops are made without the personal debuffs, materials remember what dropped them, and the
 # hand-out to the players applies each player's own debuff.
 
-const PD_MOD_PATH: = "/root/ModLoader/Local-PersonalDebuffs"
+const PD_MOD_PATH: = "/root/ModLoader/Local-CoopDebuffControl"
 
 var _pd_core_node = null
 

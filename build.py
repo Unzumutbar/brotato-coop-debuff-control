@@ -1,4 +1,4 @@
-"""Packs the mod into Local-PersonalDebuffs.zip (the layout Brotato's mod loader expects).
+"""Packs the mod into Local-CoopDebuffControl.zip (the layout Brotato's mod loader expects).
 
 Usage: python build.py [output.zip]
 """
@@ -11,7 +11,7 @@ SOURCE = os.path.join(ROOT, "mods-unpacked")
 
 
 def main() -> None:
-    output = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "Local-PersonalDebuffs.zip")
+    output = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "Local-CoopDebuffControl.zip")
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         for folder, _, files in os.walk(SOURCE):
             for name in sorted(files):
