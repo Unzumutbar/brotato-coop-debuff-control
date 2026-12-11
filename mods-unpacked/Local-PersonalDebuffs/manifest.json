@@ -1,0 +1,18 @@
+{
+	"name": "PersonalDebuffs",
+	"namespace": "Local",
+	"version_number": "1.1.0",
+	"description": "Co-op: the character debuffs '-x% materials dropped' and '+x% enemy health' only hit the character that has them (or can be switched off). Material buffs can optionally be made personal too, '-x% number of enemies' can be switched off.",
+	"website_url": "https://github.com/Unzumutbar/brotato-personal-debuffs",
+	"dependencies": [],
+	"extra": {
+		"godot": {
+			"authors": ["Local"],
+			"optional_dependencies": ["Oudstand-ModOptions"],
+			"incompatibilities": [],
+			"compatible_mod_loader_version": ["6.3.0"],
+			"compatible_game_version": ["1.2.0.6"],
+			"config_schema": {}
+		}
+	}
+}

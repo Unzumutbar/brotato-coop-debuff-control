@@ -1,0 +1,10 @@
+key,en,de
+PD_TAB,Personal Debuffs,Persönliche Debuffs
+PD_MATERIAL_DEBUFFS,-x% materials dropped,-x % Materialien
+PD_ENEMY_HEALTH_DEBUFFS,+x% enemy health,+x % Gegner-HP
+PD_MATERIAL_BUFFS,+x% materials dropped,+x % Materialien
+PD_ENEMY_COUNT_DEBUFFS,-x% number of enemies,-x % Gegneranzahl
+PD_MODE_PERSONAL,Only that character,Nur dieser Charakter
+PD_MODE_VANILLA,Whole team (vanilla),Ganzes Team (Vanilla)
+PD_MODE_OFF,Disabled,Deaktiviert
+PD_INFO,"Co-op: 'Only that character' means only the character with the effect is affected. Materials: drops are made without the debuff, materials handed to that character count with it (harvesting is not affected). Enemy health: enemies have normal health, that character deals correspondingly less damage. 'Disabled' ignores the debuff, also in solo (for the number of enemies: Jack and Old get the normal number of enemies). Enemy damage stays unchanged.","Koop: 'Nur dieser Charakter' heißt, nur der Charakter mit dem Effekt ist betroffen. Materialien: Drops entstehen ohne den Debuff, Materialien, die an diesen Charakter gehen, zählen mit ihm (Ernte bleibt unberührt). Gegner-HP: Gegner haben normale HP, dieser Charakter macht entsprechend weniger Schaden. 'Deaktiviert' ignoriert den Debuff, auch solo (bei der Gegneranzahl: Jack und Old bekommen die normale Gegneranzahl). Gegnerschaden bleibt unverändert."
