@@ -1,0 +1,30 @@
+In co-op, some character debuffs hit the whole team instead of the character that has them: [b]-x% materials dropped[/b] (Farmer, Streamer, Hiker, Survivor, Explorer, Cryptid, Fisherman, Buccaneer, Archaeologist, Poacher) is averaged over all players and applied to every drop, and [b]+x% enemy health[/b] (Jack, Chef, Diver) is even summed up: two Divers give every enemy +400%. [b]Co-op Debuff Control[/b] lets you decide who pays for them.
+
+[h2]Options[/h2]
+[list]
+[*][b]-x% materials dropped:[/b] Only that character (default) / Whole team (vanilla) / Disabled
+[*][b]+x% enemy health:[/b] Only that character (default) / Whole team (vanilla) / Disabled
+[*][b]+x% materials dropped[/b] (buffs): Whole team (vanilla, default) / Only that character
+[*][b]-x% number of enemies[/b] (Jack, Old): Whole team (vanilla, default) / Disabled
+[/list]
+
+[h2]Only that character[/h2]
+[list]
+[*][b]Materials:[/b] drops are made without the debuff. Materials handed to that character count with it (a Farmer gets half of each material handed to them). Fractions carry over, harvesting is not affected. The Poacher's zone penalty only hits the Poacher's share.
+[*][b]Enemy health:[/b] enemies keep their normal health; that character deals correspondingly less damage (+175% health = 1/2.75 of the damage), so for them enemies are exactly as tough as before.
+[/list]
+
+[h2]Good to know[/h2]
+[list]
+[*]Everything only applies with 2+ players. Solo always plays exactly like vanilla.
+[*]In co-op, character and item descriptions show the setting: disabled effects greyed out and struck through, personal ones with a note.
+[*]Effects are judged by each player's net value, so items with the same effects are covered too.
+[*]Enemy damage and all other effects stay untouched.
+[/list]
+
+[h2]Settings[/h2]
+With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3598984651]ModOptions[/url]: Options → Mods → Co-op Debuff Control. Without it, the defaults above apply.
+
+Languages: English, Deutsch, 简体中文, 繁體中文, 日本語.
+
+Source, issues and translations: [url=https://github.com/Unzumutbar/brotato-coop-debuff-control]github.com/Unzumutbar/brotato-coop-debuff-control[/url]

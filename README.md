@@ -49,9 +49,17 @@ number of enemies apply to enemies spawned after the change.
 
 ## Install
 
-- **Steam:** the Steam mod loader only reads subscribed Workshop items and ignores the `mods` folder.
+- **Steam:** subscribe on the Steam Workshop. The Steam mod loader only reads subscribed Workshop items and
+  ignores the `mods` folder.
 - **GOG / Epic / non-Steam:** build `Local-CoopDebuffControl.zip` with `python build.py` and put it into the
   `mods` folder next to `Brotato.exe`.
+
+`workshop/upload.gd` publishes the Workshop item: build into `workshop/content/` with
+`python build.py workshop/content/Local-CoopDebuffControl.zip`, then run from the game folder with `SteamAppId=1942280`:
+`GodotWorkshopUtility.exe --no-window -s <repo>/workshop/upload.gd` (logs to `workshop/upload.log`). The first run
+creates the item and writes `workshop/item_id.txt` (commit it); later runs update that item. Title, tags and
+visibility are set in `upload.gd`, the text in `workshop/description.txt` and `workshop/changenote.txt`, the
+image is `art/preview.png` (rendered by `python art/make_preview.py`).
 
 `modloader.log` (in `%APPDATA%\Brotato\logs`) shows `Local-CoopDebuffControl: All hooks active` when everything
 is hooked in.
